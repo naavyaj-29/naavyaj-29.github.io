@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Naavya Jain: a lived-in research notebook
+   Palette: cream paper, soft ink, tomato red, moss green (sparingly)
+   ========================================================================== */
+
+:root {
+  --cream: #F4EEE1;
+  --paper: #FBF7EC;
+  --ink: #2B2620;
+  --ink-soft: #5E554A;      /* 6:1 on cream */
+  --tomato: #D4432B;        /* strokes, dots, big graphics */
+  --tomato-ink: #B3321D;    /* text + filled backgrounds with cream text (5:1+) */
+  --moss: #5A6B3A;          /* 5:1 on cream, cream text on it also 5:1 */
+  --rule: rgba(43, 38, 32, 0.18);
+
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+
+  --gutter: 3.25rem;        /* room for the thread */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* paper grain: one small SVG-noise tile, rasterised once */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0.45 -0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ink); color: var(--cream);
+  padding: 0.6rem 1rem; border-radius: 4px; z-index: 100;
+}
+.skip:focus { top: 1rem; }
+
+:focus-visible {
+  outline: 2px solid var(--tomato-ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.1;
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  text-wrap: balance;
+}
+h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 0.5rem 2rem;
+  padding-block: 1.5rem 0.5rem;
+  position: relative; z-index: 2;
+}
+.brand {
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 600;
+  font-style: italic; text-decoration: none; letter-spacing: -0.01em;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.site-header nav a {
+  font-size: 0.95rem; text-decoration: none; color: var(--ink-soft);
+  padding-block: 0.4rem; /* comfortable tap height */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.5s var(--ease), color 0.3s;
+}
+.site-header nav a:hover, .site-header nav a:focus-visible { color: var(--ink); background-size: 100% 1.5px; }
+
+/* ---------- Hand-drawn marks (SVG strokes that draw themselves) ---------- */
+.mark { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--tomato); stroke-linecap: round; stroke-linejoin: round; }
+.mark path { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.js .mark path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ease) 0.15s; }
+.js .is-drawn > .mark path { stroke-dashoffset: 0; }
+
+.mark--underline { left: -2%; bottom: -0.16em; width: 104%; height: 0.2em; stroke-width: 5; }
+.hl { position: relative; display: inline-block; white-space: nowrap; }
+.hl--circle .mark { left: -22%; top: -32%; width: 144%; height: 164%; stroke-width: 2; }
+.hl--underline .mark { left: 0; bottom: -0.3em; width: 100%; height: 0.45em; stroke-width: 2; }
+.hl--circle { padding-inline: 0.1em; font-weight: 600; }
+
+/* ---------- Margin notes ---------- */
+.note {
+  font-family: var(--hand); font-weight: 600; font-size: 1.4rem; line-height: 1.15;
+  color: var(--tomato-ink); transform: rotate(-2deg); max-width: 15rem;
+}
+.note svg { width: 2.8rem; height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 0.15rem; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; padding-block: clamp(3rem, 9vw, 6.5rem) clamp(3.5rem, 8vw, 6rem); min-height: min(76vh, 42rem); display: flex; align-items: center; }
+.hero__net {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+          mask-image: linear-gradient(#000 78%, transparent);
+}
+.hero__inner { position: relative; width: min(100% - 2.5rem, 68rem); }
+.hero h1 { font-size: clamp(2.9rem, 8.6vw, 6.4rem); font-weight: 450; letter-spacing: -0.03em; line-height: 1.02; max-width: 12ch; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.name { position: relative; display: inline-block; font-style: italic; font-weight: 600; color: var(--tomato-ink); white-space: nowrap; }
+.hero__lede { margin-top: 1.75rem; max-width: 34rem; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; }
+.hero__links { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
+
+.link {
+  display: inline-block; padding-block: 0.5rem; font-weight: 600; text-decoration: none;
+  background: linear-gradient(var(--tomato), var(--tomato)) 0 88% / 100% 2px no-repeat;
+  transition: background-size 0.4s var(--ease), color 0.3s;
+}
+.link:hover, .link:focus-visible { color: var(--tomato-ink); background-size: 100% 100%; background-image: linear-gradient(rgba(212, 67, 43, 0.12), rgba(212, 67, 43, 0.12)); }
+.stamp {
+  display: inline-block; padding: 0.6rem 1.25rem; font-weight: 700; text-decoration: none;
+  color: var(--cream); background: var(--tomato-ink);
+  border-radius: 3px 10px 4px 9px / 9px 4px 10px 3px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 0 rgba(43, 38, 32, 0.35);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+.stamp:hover, .stamp:focus-visible { transform: rotate(0) translateY(-3px); box-shadow: 0 6px 0 rgba(43, 38, 32, 0.3); }
+
+.hero__note { margin-top: 2.25rem; }
+
+@media (min-width: 62rem) {
+  .hero__note { position: absolute; right: 3%; bottom: -2.5rem; margin: 0; max-width: 13rem; transform: rotate(3deg); }
+  .hero__note svg { transform: scaleX(-1); margin-left: auto; margin-right: 2rem; }
+}
+
+/* ---------- Sections ---------- */
+.block { padding-block: clamp(3.5rem, 8vw, 6rem) 0; }
+.block h2 { margin-bottom: 2rem; }
+
+/* ---------- Experience thread ---------- */
+.trail { position: relative; padding-left: var(--gutter); }
+.trail__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+.trail__line { fill: none; stroke: var(--tomato); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.trail > .block:first-of-type { padding-top: clamp(1.5rem, 4vw, 3rem); }
+
+.entries { display: grid; gap: clamp(2rem, 4vw, 2.75rem); }
+.entry { position: relative; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); column-gap: 2rem; }
+.entry__dot {
+  position: absolute; z-index: 1; left: calc(var(--gutter) * -1 + 9px); top: 0.55em;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: var(--cream); border: 2px solid var(--tomato);
+  transition: background-color 0.6s, transform 0.6s var(--ease);
+}
+.entry__dot.is-on { background: var(--tomato); transform: scale(1.15); }
+.no-js .entry__dot, :root:not(.js) .entry__dot { background: var(--tomato); }
+
+.entry__when { font-size: 0.95rem; color: var(--ink-soft); font-weight: 500; padding-top: 0.45rem; font-variant-numeric: tabular-nums; }
+.entry__when span { display: block; font-size: 0.85rem; font-weight: 400; }
+.entry__org { font-size: clamp(1.4rem, 2.6vw, 1.75rem); letter-spacing: -0.01em; }
+.entry__where { font-family: var(--sans); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; color: var(--moss); margin-left: 0.35rem; vertical-align: 0.15em; }
+.entry__role { color: var(--ink-soft); font-style: italic; font-family: var(--serif); font-size: 1.05rem; margin-top: 0.15rem; }
+.entry__text { margin-top: 0.6rem; max-width: 38rem; }
+
+@media (max-width: 47.99rem) {
+  :root { --gutter: 2.25rem; }
+  .entry { grid-template-columns: 1fr; }
+  .entry__when { order: -1; padding: 0; margin-bottom: 0.15rem; }
+  .entry__dot { left: calc(var(--gutter) * -1 + 5px); top: 0.1rem; }
+  .entry__when { padding-left: 0; }
+}
+
+/* ---------- Also ---------- */
+.also__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem 3rem; border-top: 1.5px dashed var(--rule); padding-top: 1.75rem; }
+.also h2 { margin-bottom: 1.25rem; }
+.also h3 { font-size: 1.4rem; }
+.also h3 span { font-family: var(--serif); font-style: italic; font-size: 1.05rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
+.also p { margin-top: 0.25rem; }
+
+/* ---------- Projects: index cards ---------- */
+.made { position: relative; }
+.made__note { margin: -0.75rem 0 1.5rem 0.25rem; }
+.cards { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 2rem clamp(1.5rem, 3vw, 2.75rem); align-items: start; padding-top: 0.75rem; }
+
+.card {
+  --tilt: -1.6deg;
+  position: relative;
+  padding: 1.6rem 1.6rem 1.25rem;
+  background-color: var(--paper);
+  border: 1px solid rgba(43, 38, 32, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(43, 38, 32, 0.08), 0 10px 18px -12px rgba(43, 38, 32, 0.45);
+  transform: rotate(var(--tilt));
+  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
+  outline-offset: 6px;
+}
+.card--axon { --tilt: -1.7deg; margin-top: 0.5rem; }
+.card--sine { --tilt: 1.3deg;  margin-top: 2.75rem; }
+.card--pma  { --tilt: -0.8deg; margin-top: 1rem; }
+
+.card:hover, .card:focus-within, .card.is-lifted {
+  transform: rotate(0deg) translateY(-10px) scale(1.015);
+  box-shadow: 0 1px 0 rgba(43, 38, 32, 0.08), 0 26px 30px -16px rgba(43, 38, 32, 0.5);
+  z-index: 2;
+}
+.card__tape {
+  position: absolute; top: -0.85rem; left: 50%; width: 5.5rem; height: 1.6rem; margin-left: -2.75rem;
+  background: rgba(212, 67, 43, 0.28); transform: rotate(-3deg);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 88%, 0 100%, 3% 50%);
+}
+.card--sine .card__tape { background: rgba(90, 107, 58, 0.3); transform: rotate(2.5deg); }
+.card--pma .card__tape { background: rgba(43, 38, 32, 0.14); transform: rotate(-1deg); }
+
+/* the red header rule of an index card is the title's bottom border */
+.card__title { font-size: 1.6rem; letter-spacing: -0.01em; line-height: 1.15; margin: 0.4rem -1.6rem 0; padding: 0 1.6rem 0.65rem; border-bottom: 2px solid rgba(212, 67, 43, 0.8); }
+.card--pma .card__title { font-size: 1.4rem; }
+/* ruled lines live behind the body only, on a 28px rhythm so the text sits on them */
+.card__body {
+  margin: 0 -1.6rem -1.25rem; padding: 8px 1.6rem 0.4rem;
+  line-height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 27.5H40' stroke='%235A6B3A' stroke-opacity='.24' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 40px 28px;
+  background-position: 0 8px;
+}
+.card__body > :first-child { padding-top: 0; }
+.card__text { margin-top: 0; padding-top: 0.2rem; }
+.card__meta { margin-top: 28px; font-size: 0.95rem; color: var(--ink-soft); }
+.card__wave { width: 100%; height: 84px; margin-top: 0; }
+.card__text + .card__wave { margin-top: 28px; }
+.card__link {
+  display: inline-flex; align-items: center; gap: 0.3em; height: 56px; margin-top: 0;
+  font-weight: 700; color: var(--tomato-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em;
+}
+.card__link:hover { text-decoration-color: var(--ink); }
+
+@media (max-width: 62rem) {
+  .cards { grid-template-columns: 1fr; gap: 2.5rem; max-width: 30rem; margin-inline: auto; }
+  .card--axon, .card--sine, .card--pma { margin-top: 0; }
+  .card--sine { margin-left: 1.25rem; }
+  .card--axon { margin-right: 1.25rem; }
+  .made__note { margin-left: 0; }
+}
+
+/* ---------- Honors: draggable stickers ---------- */
+.honors { padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.honors__note { margin: -0.75rem 0 1rem 0.25rem; }
+.board {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 1.75rem 2.25rem; padding: 2.5rem 1.5rem; min-height: 22rem;
+  border: 1.5px dashed var(--rule); border-radius: 6px; background: rgba(43, 38, 32, 0.025);
+}
+.sticker {
+  --r: 0deg; --dx: 0px; --dy: 0px;
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.2rem;
+  padding: 1.25rem; color: var(--cream);
+  box-shadow: 0 0 0 5px var(--paper), 0 8px 16px -4px rgba(43, 38, 32, 0.4); /* die-cut white edge */
+  transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  transition: box-shadow 0.4s var(--ease);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.sticker.is-dragging { cursor: grabbing; box-shadow: 0 0 0 5px var(--paper), 0 18px 24px -6px rgba(43, 38, 32, 0.5); transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.05); transition: none; }
+.sticker__big { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; line-height: 1.08; letter-spacing: -0.01em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.sticker__small { font-size: 0.9rem; font-weight: 500; line-height: 1.25; }
+
+.sticker--ncwit { width: 10.5rem; height: 10.5rem; border-radius: 50%; background: var(--tomato-ink); }
+.sticker--ncwit .sticker__big { font-size: 1.9rem; }
+.sticker--gwc { width: 13rem; min-height: 8.5rem; border-radius: 1.6rem 0.8rem 1.4rem 0.9rem; background: var(--moss); }
+.sticker--dd { width: 11.5rem; min-height: 10.5rem; border-radius: 0.9rem; background: var(--ink); }
+.sticker--dd .sticker__big { font-size: 2.6rem; color: #F0A593; /* tomato tint, 8:1 on ink */ }
+.sticker--stanford { width: 13.5rem; min-height: 8rem; border-radius: 50% / 46%; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+
+@media (max-width: 40rem) {
+  /* two stickers per row, with scroll lanes between them */
+  .board { gap: 1.5rem 1.1rem; padding: 1.75rem 1rem; min-height: 0; }
+  .sticker { padding: 0.9rem; }
+  .sticker__big { font-size: 1.15rem; }
+  .sticker__small { font-size: 0.85rem; }
+  .sticker--ncwit { width: 8.6rem; height: 8.6rem; }
+  .sticker--ncwit .sticker__big { font-size: 1.45rem; }
+  .sticker--gwc { width: 9.4rem; min-height: 8rem; }
+  .sticker--dd { width: 8.8rem; min-height: 8.6rem; }
+  .sticker--dd .sticker__big { font-size: 2rem; }
+  .sticker--stanford { width: 9.6rem; min-height: 7rem; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Footer ---------- */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem 3rem; border-top: 1.5px dashed var(--rule); color: var(--ink-soft); font-size: 0.95rem; }
+.site-footer a { margin-left: 1.25rem; padding-block: 0.4rem; display: inline-block; }
+.site-footer a:first-child { margin-left: 0; }
+
+/* ---------- Reveal on scroll (only when JS is on) ---------- */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 1s ease, transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+/* cards keep their own tilt/transform transitions, so reveal them with opacity only */
+.js .card.reveal { transform: rotate(var(--tilt)); }
+.js .card.reveal.is-in { transform: rotate(var(--tilt)); }
+.js .card.reveal.is-in:hover, .js .card.reveal.is-in:focus-within, .js .card.reveal.is-in.is-lifted { transform: rotate(0deg) translateY(-10px) scale(1.015); }
+.js .card.reveal { transition: opacity 1s ease, transform 0.7s var(--ease), box-shadow 0.7s var(--ease); }
+
+/* ---------- Reduced motion: everything is simply there ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .card.reveal { transform: rotate(var(--tilt)); }
+  .js .mark path { stroke-dashoffset: 0; }
+  .note__tap { display: none; } /* the outbreak is a still image in this mode */
+  .stamp:hover, .stamp:focus-visible { transform: rotate(-1.5deg); }
+}
