@@ -27,6 +27,7 @@
     <a href="#now">Now &amp; next</a>
     <a href="#before">Before</a>
     <a href="#made">Things I've made</a>
+    <a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -37,7 +38,8 @@
     <canvas class="hero__net" id="net" aria-hidden="true"></canvas>
     <div class="wrap hero__inner">
       <h1 id="hero-title">Hi, I'm <span class="name" data-draw-on-load>Naavya Jain<svg class="mark mark--underline" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 50 3, 92 12, 150 7 S 250 4, 297 8"/></svg></span>.</h1>
-      <p class="hero__lede">Computer Science + Applied Math at Johns Hopkins. I like building software for problems that touch real people: health, accessibility, and the messy stuff in between.</p>
+      <p class="hero__major">Computer Science + Applied Math at Johns Hopkins.</p>
+      <p class="hero__lede">I like building software for problems that touch real people: health, accessibility, and the messy stuff in between.</p>
       <ul class="hero__links">
         <li><a class="link" href="https://github.com/naavyaj-29">GitHub <span aria-hidden="true">↗</span></a></li>
         <li><a class="link" href="https://www.linkedin.com/in/naavya-jain/">LinkedIn <span aria-hidden="true">↗</span></a></li>
@@ -164,36 +166,46 @@
       <h2 id="made-title" class="reveal">Things I've made</h2>
       <p class="note made__note reveal">
         <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 6 C 22 4, 44 14, 50 34 M50 34 L 43 24 M50 34 L 58 25"/></svg>
-        hover or tap a card to straighten it out
+        crumpled up on purpose. <span class="note__verb"></span> a note to unfold it
       </p>
 
       <div class="cards">
-        <article class="card card--axon reveal" tabindex="0">
+        <article class="card card--axon reveal-soft" data-card>
           <span class="card__tape" aria-hidden="true"></span>
-          <h3 class="card__title">Axon</h3>
-          <div class="card__body">
-          <p class="card__text">Takes messy text and voice and provides analytics on stress, sentiment, energy, and mental wellness.</p>
-          <p class="card__meta">NSF I-Corps cohort, 50+ people on the waitlist.</p>
+          <div class="card__sheet">
+            <span class="card__crumple" aria-hidden="true"></span>
+            <h3 class="card__head"><button class="card__toggle" type="button" aria-expanded="false" aria-controls="card-axon"><span class="card__title">Axon</span><span class="card__hint" aria-hidden="true"><span class="hint hint--closed"></span><span class="hint hint--open"></span></span></button></h3>
+            <div class="card__panel" id="card-axon"><div class="card__panelinner"><div class="card__body">
+              <p class="card__text">Takes messy text and voice and provides analytics on stress, sentiment, energy, and mental wellness.</p>
+              <p class="card__meta">NSF I-Corps cohort, 50+ people on the waitlist.</p>
+              <a class="card__link" href="https://github.com/naavyaj-29/axon" aria-label="Axon on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            </div></div></div>
           </div>
         </article>
 
-        <article class="card card--sine reveal" tabindex="0">
+        <article class="card card--sine reveal-soft" data-card>
           <span class="card__tape" aria-hidden="true"></span>
-          <h3 class="card__title">Sine</h3>
-          <div class="card__body">
-          <p class="card__text">A journal that shows you your own emotional patterns over time.</p>
-          <canvas class="card__wave" id="wave" aria-hidden="true"></canvas>
-          <p class="card__meta"><span class="hl hl--underline" data-draw>1st place<svg class="mark" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 20 2, 44 8, 64 4 S 90 3, 98 5"/></svg></span>, Data Visualization, HopHacks 2025.</p>
-          <a class="card__link" href="https://github.com/naavyaj-29/sine-hophacks25" aria-label="Sine on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          <div class="card__sheet">
+            <span class="card__crumple" aria-hidden="true"></span>
+            <h3 class="card__head"><button class="card__toggle" type="button" aria-expanded="false" aria-controls="card-sine"><span class="card__title">Sine</span><span class="card__hint" aria-hidden="true"><span class="hint hint--closed"></span><span class="hint hint--open"></span></span></button></h3>
+            <div class="card__panel" id="card-sine"><div class="card__panelinner"><div class="card__body">
+              <p class="card__text">A journal that shows you your own emotional patterns over time.</p>
+              <canvas class="card__wave" id="wave" aria-hidden="true"></canvas>
+              <p class="card__meta"><span class="hl hl--underline" data-draw>1st place<svg class="mark" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 6 C 20 2, 44 8, 64 4 S 90 3, 98 5"/></svg></span>, Data Visualization, HopHacks 2025.</p>
+              <a class="card__link" href="https://github.com/naavyaj-29/sine-hophacks25" aria-label="Sine on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            </div></div></div>
           </div>
         </article>
 
-        <article class="card card--pma reveal" tabindex="0">
+        <article class="card card--pma reveal-soft" data-card>
           <span class="card__tape" aria-hidden="true"></span>
-          <h3 class="card__title">Patient Monitoring Assistant</h3>
-          <div class="card__body">
-          <p class="card__text">A WhatsApp check-in that tracks medications and flags serious symptoms to clinicians.</p>
-          <a class="card__link" href="https://github.com/naavyaj-29/Patient-Monitoring-Assistant" aria-label="Patient Monitoring Assistant on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          <div class="card__sheet">
+            <span class="card__crumple" aria-hidden="true"></span>
+            <h3 class="card__head"><button class="card__toggle" type="button" aria-expanded="false" aria-controls="card-pma"><span class="card__title">Patient Monitoring Assistant</span><span class="card__hint" aria-hidden="true"><span class="hint hint--closed"></span><span class="hint hint--open"></span></span></button></h3>
+            <div class="card__panel" id="card-pma"><div class="card__panelinner"><div class="card__body">
+              <p class="card__text">A WhatsApp check-in that tracks medications and flags serious symptoms to clinicians.</p>
+              <a class="card__link" href="https://github.com/naavyaj-29/Patient-Monitoring-Assistant" aria-label="Patient Monitoring Assistant on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+            </div></div></div>
           </div>
         </article>
       </div>
@@ -229,14 +241,37 @@
     </div>
   </section>
 
+  <!-- CONTACT -->
+  <section class="block contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <h2 id="contact-title" class="reveal">Get in touch</h2>
+        <p class="note contact__note reveal">
+          <svg viewBox="0 0 60 40" aria-hidden="true"><path d="M6 6 C 22 4, 44 14, 50 34 M50 34 L 43 24 M50 34 L 58 25"/></svg>
+          come say hi
+        </p>
+      </div>
+      <ul class="contact__list">
+        <li class="reveal">
+          <span class="contact__label">Email</span>
+          <a class="contact__link" href="mailto:njain19@jh.edu" data-draw>njain19@jh.edu<svg class="mark" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 22 2, 40 7, 60 4 S 90 3, 98 5"/></svg></a>
+        </li>
+        <li class="reveal">
+          <span class="contact__label">GitHub</span>
+          <a class="contact__link" href="https://github.com/naavyaj-29" data-draw>naavyaj-29<svg class="mark" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 4 C 24 6, 42 2, 62 5 S 88 6, 98 3"/></svg></a>
+        </li>
+        <li class="reveal">
+          <span class="contact__label">LinkedIn</span>
+          <a class="contact__link" href="https://www.linkedin.com/in/naavya-jain/" data-draw>naavya-jain<svg class="mark" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 18 3, 44 6, 64 3 S 90 5, 98 4"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer wrap">
   <p>&copy; 2026 Naavya Jain</p>
-  <p>
-    <a href="https://github.com/naavyaj-29">GitHub</a>
-    <a href="https://www.linkedin.com/in/naavya-jain/">LinkedIn</a>
-  </p>
 </footer>
 
 <script src="assets/js/network.js" defer></script>

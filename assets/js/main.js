@@ -6,7 +6,7 @@
   var hasIO = 'IntersectionObserver' in window;
 
   /* ---- Scroll reveals (staggered a little within each group) ---- */
-  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal, .reveal-soft'));
   if (!hasIO || reduce.matches) {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   } else {
@@ -41,14 +41,54 @@
   var name = document.querySelector('[data-draw-on-load]');
   if (name) setTimeout(function () { name.classList.add('is-drawn'); }, reduce.matches ? 0 : 500);
 
-  /* ---- Cards: on touch screens (no hover) the card nearest the middle of the screen straightens ---- */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  if (hasIO && window.matchMedia('(hover: none)').matches) {
-    var cardIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { e.target.classList.toggle('is-lifted', e.isIntersecting); });
-    }, { rootMargin: '-38% 0px -38% 0px' });
-    cards.forEach(function (c) { cardIO.observe(c); });
-  }
+  /* ---- Project notes: crumpled until you open them ----
+     click / tap / Enter pins a note open (aria-expanded). A mouse hovering also peeks it open.
+     Touch never "hovers", so nothing here depends on a hover-only state. */
+  Array.prototype.slice.call(document.querySelectorAll('[data-card]')).forEach(function (card) {
+    var btn = card.querySelector('.card__toggle');
+    var noPeek = false;   // after folding a note up with the mouse still over it, don't re-peek until the mouse leaves
+
+    function drawMarks() {
+      Array.prototype.slice.call(card.querySelectorAll('[data-draw]')).forEach(function (m) {
+        setTimeout(function () { m.classList.add('is-drawn'); }, reduce.matches ? 0 : 500);
+      });
+    }
+
+    function setOpen(open) {
+      card.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        drawMarks();
+        // make sure the unfolded note isn't left hanging off the bottom of the screen
+        setTimeout(function () {
+          var r = card.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 12) {
+            window.scrollBy({ top: r.bottom - window.innerHeight + 28, behavior: reduce.matches ? 'auto' : 'smooth' });
+          }
+        }, reduce.matches ? 0 : 450);
+      }
+    }
+
+    btn.addEventListener('click', function () {
+      if (card.classList.contains('is-open')) {
+        setOpen(false);
+        card.classList.remove('is-peek');
+        noPeek = true;
+      } else {
+        setOpen(true);
+      }
+    });
+
+    card.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch' || noPeek) return;
+      card.classList.add('is-peek');
+      drawMarks();
+    });
+    card.addEventListener('pointerleave', function () {
+      card.classList.remove('is-peek');
+      noPeek = false;
+    });
+  });
 
   /* ---- The sine wave on the Sine card ---- */
   var wave = document.getElementById('wave');

@@ -121,7 +121,8 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
 .hero__inner { position: relative; width: min(100% - 2.5rem, 68rem); }
 .hero h1 { font-size: clamp(2.9rem, 8.6vw, 6.4rem); font-weight: 450; letter-spacing: -0.03em; line-height: 1.02; max-width: 12ch; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .name { position: relative; display: inline-block; font-style: italic; font-weight: 600; color: var(--tomato-ink); white-space: nowrap; }
-.hero__lede { margin-top: 1.75rem; max-width: 34rem; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; }
+.hero__major { margin-top: 1.75rem; max-width: 34rem; font-family: var(--serif); font-weight: 500; font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; font-variation-settings: "SOFT" 60; }
+.hero__lede { margin-top: 0.6rem; max-width: 34rem; font-size: clamp(1.1rem, 2.2vw, 1.3rem); line-height: 1.6; }
 .hero__links { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; }
 
 .link {
@@ -190,64 +191,110 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
 .also h3 span { font-family: var(--serif); font-style: italic; font-size: 1.05rem; font-weight: 400; color: var(--ink-soft); margin-left: 0.4rem; }
 .also p { margin-top: 0.25rem; }
 
-/* ---------- Projects: index cards ---------- */
+/* ---------- Projects: crumpled notes that unfold ---------- */
 .made { position: relative; }
 .made__note { margin: -0.75rem 0 1.5rem 0.25rem; }
-.cards { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 2rem clamp(1.5rem, 3vw, 2.75rem); align-items: start; padding-top: 0.75rem; }
+.cards { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem); align-items: start; padding-top: 1rem; }
 
 .card {
-  --tilt: -1.6deg;
+  --tilt: -3deg; --rot: var(--tilt); --lift: 0px;
   position: relative;
-  padding: 1.6rem 1.6rem 1.25rem;
-  background-color: var(--paper);
-  border: 1px solid rgba(43, 38, 32, 0.14);
-  border-radius: 2px;
-  box-shadow: 0 1px 0 rgba(43, 38, 32, 0.08), 0 10px 18px -12px rgba(43, 38, 32, 0.45);
-  transform: rotate(var(--tilt));
-  transition: transform 0.7s var(--ease), box-shadow 0.7s var(--ease);
-  outline-offset: 6px;
+  transform: translateY(var(--lift)) rotate(var(--rot));
+  /* drop-shadow (not box-shadow) so the shadow follows the ragged paper edge */
+  filter: drop-shadow(0 1px 0 rgba(43, 38, 32, 0.12)) drop-shadow(0 8px 7px rgba(43, 38, 32, 0.22));
+  transition: transform 0.8s var(--ease), filter 0.8s var(--ease), opacity 1s ease;
 }
-.card--axon { --tilt: -1.7deg; margin-top: 0.5rem; }
-.card--sine { --tilt: 1.3deg;  margin-top: 2.75rem; }
-.card--pma  { --tilt: -0.8deg; margin-top: 1rem; }
+.card--axon { --tilt: -3deg;  margin-top: 0.5rem; }
+.card--sine { --tilt: 2.4deg; margin-top: 2.5rem; }
+.card--pma  { --tilt: -2deg;  margin-top: 1rem; }
 
-.card:hover, .card:focus-within, .card.is-lifted {
-  transform: rotate(0deg) translateY(-10px) scale(1.015);
-  box-shadow: 0 1px 0 rgba(43, 38, 32, 0.08), 0 26px 30px -16px rgba(43, 38, 32, 0.5);
-  z-index: 2;
+/* open = pinned by click/tap (.is-open) or peeking while a mouse hovers (.is-peek) */
+.card.is-open, .card.is-peek {
+  --rot: 0deg; --lift: -8px; z-index: 2;
+  filter: drop-shadow(0 1px 0 rgba(43, 38, 32, 0.12)) drop-shadow(0 20px 16px rgba(43, 38, 32, 0.28));
 }
+
 .card__tape {
-  position: absolute; top: -0.85rem; left: 50%; width: 5.5rem; height: 1.6rem; margin-left: -2.75rem;
-  background: rgba(212, 67, 43, 0.28); transform: rotate(-3deg);
+  position: absolute; z-index: 3; top: -0.85rem; left: 50%; width: 5.5rem; height: 1.6rem; margin-left: -2.75rem;
+  background: rgba(212, 67, 43, 0.3); transform: rotate(-3deg); pointer-events: none;
   clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 4% 88%, 0 100%, 3% 50%);
 }
-.card--sine .card__tape { background: rgba(90, 107, 58, 0.3); transform: rotate(2.5deg); }
-.card--pma .card__tape { background: rgba(43, 38, 32, 0.14); transform: rotate(-1deg); }
+.card--sine .card__tape { background: rgba(90, 107, 58, 0.32); transform: rotate(2.5deg); }
+.card--pma .card__tape { background: rgba(43, 38, 32, 0.16); transform: rotate(-1deg); }
 
-/* the red header rule of an index card is the title's bottom border */
-.card__title { font-size: 1.6rem; letter-spacing: -0.01em; line-height: 1.15; margin: 0.4rem -1.6rem 0; padding: 0 1.6rem 0.65rem; border-bottom: 2px solid rgba(212, 67, 43, 0.8); }
-.card--pma .card__title { font-size: 1.4rem; }
-/* ruled lines live behind the body only, on a 28px rhythm so the text sits on them */
-.card__body {
-  margin: 0 -1.6rem -1.25rem; padding: 8px 1.6rem 0.4rem;
-  line-height: 28px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 27.5H40' stroke='%235A6B3A' stroke-opacity='.24' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 40px 28px;
-  background-position: 0 8px;
+/* the paper itself: ragged polygon when crumpled, straight edges when open (same point count, so it morphs) */
+.card__sheet { position: relative; background: var(--paper); transition: clip-path 0.8s var(--ease); }
+.js .card:not(.is-open):not(.is-peek) .card__sheet {
+  clip-path: polygon(3% 4%, 22% 0%, 41% 3%, 63% 0%, 84% 2%, 100% 6%, 97% 30%, 100% 52%, 96% 74%, 99% 94%, 80% 100%, 58% 97%, 36% 100%, 15% 96%, 0% 99%, 3% 70%, 0% 45%, 4% 22%);
 }
-.card__body > :first-child { padding-top: 0; }
-.card__text { margin-top: 0; padding-top: 0.2rem; }
+.js .card.is-open .card__sheet, .js .card.is-peek .card__sheet {
+  clip-path: polygon(0% 0%, 22% 0%, 41% 0%, 63% 0%, 84% 0%, 100% 0%, 100% 30%, 100% 52%, 100% 74%, 100% 100%, 80% 100%, 58% 100%, 36% 100%, 15% 100%, 0% 100%, 0% 70%, 0% 45%, 0% 22%);
+}
+
+/* crumple shading: folded-paper lighting from an SVG noise filter, multiplied over the paper */
+.card__crumple {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+  background-size: 380px 380px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.016 0.022' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='6' diffuseConstant='1.2' lighting-color='%23ffffff'%3E%3CfeDistantLight azimuth='225' elevation='66'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  transition: opacity 0.8s ease;
+}
+.js .card:not(.is-open):not(.is-peek) .card__crumple { opacity: 0.9; }
+/* a soft paper-coloured halo keeps the title and hint legible over the creases */
+.card__toggle { text-shadow: 0 0 5px var(--paper), 0 0 10px var(--paper), 0 0 14px var(--paper); }
+.card--sine .card__crumple { background-position: 120px 60px; }
+.card--pma .card__crumple { background-position: 240px 200px; }
+
+/* header: the only thing you see while the note is crumpled */
+.card__head { margin: 0; font-size: inherit; line-height: inherit; }
+.card__toggle {
+  display: block; width: 100%; appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 1.7rem 1.6rem 1rem; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transition: border-color 0.6s ease;
+}
+.card__toggle::after { content: ""; position: absolute; inset: 0; } /* the whole note is the tap target */
+.card__toggle:focus-visible { outline: 2px solid var(--tomato-ink); outline-offset: -10px; }
+.card.is-open .card__toggle, .card.is-peek .card__toggle { border-bottom-color: rgba(212, 67, 43, 0.8); }
+
+.card__title { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.65rem; line-height: 1.12; letter-spacing: -0.01em; font-variation-settings: "SOFT" 60; }
+.card--pma .card__title { font-size: 1.4rem; }
+.card__hint { display: block; margin-top: 0.55rem; font-size: 0.85rem; color: var(--ink-soft); }
+.hint--open { display: none; }
+.card.is-open .hint--closed { display: none; }
+.card.is-open .hint--open { display: inline; }
+.hint--closed::before { content: "tap to unfold"; }
+.hint--open::before { content: "tap to fold up"; }
+.note__verb::before { content: "tap"; }
+@media (hover: hover) and (pointer: fine) {
+  .hint--closed::before { content: "hover to unfold"; }
+  .hint--open::before { content: "click to fold up"; }
+  .card.is-peek:not(.is-open) .hint--closed::before { content: "click to keep open"; }
+  .note__verb::before { content: "hover over"; }
+}
+
+/* the body slides open (grid-rows trick) and stays unreachable while hidden */
+.card__panel { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr; }
+.card__panelinner { min-height: 0; overflow: hidden; }
+.js .card__panel { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.8s var(--ease), visibility 0s linear 0.8s; }
+.js .card.is-open .card__panel, .js .card.is-peek .card__panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.8s var(--ease), visibility 0s; }
+
+/* ruled lines live behind the body, on a 28px rhythm so the text sits on them */
+.card__body {
+  padding: 8px 1.6rem 0.4rem; line-height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='28'%3E%3Cpath d='M0 27.5H40' stroke='%235A6B3A' stroke-opacity='.24' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 40px 28px; background-position: 0 8px;
+}
+.card__text { padding-top: 0.2rem; }
 .card__meta { margin-top: 28px; font-size: 0.95rem; color: var(--ink-soft); }
-.card__wave { width: 100%; height: 84px; margin-top: 0; }
+.card__wave { width: 100%; height: 84px; }
 .card__text + .card__wave { margin-top: 28px; }
 .card__link {
-  display: inline-flex; align-items: center; gap: 0.3em; height: 56px; margin-top: 0;
+  display: inline-flex; align-items: center; gap: 0.3em; height: 56px;
   font-weight: 700; color: var(--tomato-ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em;
 }
 .card__link:hover { text-decoration-color: var(--ink); }
 
 @media (max-width: 62rem) {
-  .cards { grid-template-columns: 1fr; gap: 2.5rem; max-width: 30rem; margin-inline: auto; }
+  .cards { grid-template-columns: 1fr; gap: 2rem; max-width: 30rem; margin-inline: auto; }
   .card--axon, .card--sine, .card--pma { margin-top: 0; }
   .card--sine { margin-left: 1.25rem; }
   .card--axon { margin-right: 1.25rem; }
@@ -298,26 +345,44 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* ---------- Contact ---------- */
+.contact { padding-top: 0; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1.5rem 4rem; align-items: start; border-top: 1.5px dashed var(--rule); padding-top: clamp(2.5rem, 6vw, 4rem); }
+.contact h2 { margin-bottom: 1rem; }
+.contact__note { margin-left: 0.25rem; }
+.contact__list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; gap: 0.25rem 1rem; padding-block: 1.15rem; border-bottom: 1.5px dashed var(--rule); }
+.contact__list li:first-child { padding-top: 0.25rem; }
+.contact__list li:last-child { border-bottom: 0; }
+.contact__label { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.contact__link {
+  position: relative; display: inline-block; justify-self: start; padding-block: 0.2rem 0.45rem; text-decoration: none;
+  font-family: var(--serif); font-weight: 500; font-size: clamp(1.45rem, 3.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em;
+  overflow-wrap: anywhere; font-variation-settings: "SOFT" 60; transition: color 0.4s ease;
+}
+.contact__link::after { content: "\2197"; display: inline-block; margin-left: 0.3em; font-family: var(--sans); font-size: 0.55em; font-weight: 700; color: var(--tomato-ink); transition: transform 0.5s var(--ease); }
+.contact__link:hover, .contact__link:focus-visible { color: var(--tomato-ink); }
+.contact__link:hover::after, .contact__link:focus-visible::after { transform: translate(3px, -3px); }
+.contact__link .mark { left: -1%; bottom: 0; width: 102%; height: 0.3rem; stroke-width: 3; }
+@media (max-width: 47.99rem) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__list li { grid-template-columns: 5.75rem minmax(0, 1fr); }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem 3rem; border-top: 1.5px dashed var(--rule); color: var(--ink-soft); font-size: 0.95rem; }
-.site-footer a { margin-left: 1.25rem; padding-block: 0.4rem; display: inline-block; }
-.site-footer a:first-child { margin-left: 0; }
 
 /* ---------- Reveal on scroll (only when JS is on) ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 1s ease, transform 1s var(--ease); transition-delay: var(--d, 0s); }
 .js .reveal.is-in { opacity: 1; transform: none; }
-/* cards keep their own tilt/transform transitions, so reveal them with opacity only */
-.js .card.reveal { transform: rotate(var(--tilt)); }
-.js .card.reveal.is-in { transform: rotate(var(--tilt)); }
-.js .card.reveal.is-in:hover, .js .card.reveal.is-in:focus-within, .js .card.reveal.is-in.is-lifted { transform: rotate(0deg) translateY(-10px) scale(1.015); }
-.js .card.reveal { transition: opacity 1s ease, transform 0.7s var(--ease), box-shadow 0.7s var(--ease); }
+.js .reveal-soft { opacity: 0; }
+.js .reveal-soft.is-in { opacity: 1; }
 
 /* ---------- Reduced motion: everything is simply there ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
-  .js .card.reveal { transform: rotate(var(--tilt)); }
+  .js .reveal-soft { opacity: 1; }
   .js .mark path { stroke-dashoffset: 0; }
   .note__tap { display: none; } /* the outbreak is a still image in this mode */
   .stamp:hover, .stamp:focus-visible { transform: rotate(-1.5deg); }
