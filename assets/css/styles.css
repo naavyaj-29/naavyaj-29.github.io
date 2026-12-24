@@ -193,7 +193,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
 
 /* ---------- Projects: crumpled notes that unfold ---------- */
 .made { position: relative; }
-.made__note { margin: -0.75rem 0 1.5rem 0.25rem; }
 .cards { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem); align-items: start; padding-top: 1rem; }
 
 .card {
@@ -263,12 +262,10 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
 .card.is-open .hint--open { display: inline; }
 .hint--closed::before { content: "tap to unfold"; }
 .hint--open::before { content: "tap to fold up"; }
-.note__verb::before { content: "tap"; }
 @media (hover: hover) and (pointer: fine) {
   .hint--closed::before { content: "hover to unfold"; }
   .hint--open::before { content: "click to fold up"; }
   .card.is-peek:not(.is-open) .hint--closed::before { content: "click to keep open"; }
-  .note__verb::before { content: "hover over"; }
 }
 
 /* the body slides open (grid-rows trick) and stays unreachable while hidden */
@@ -298,7 +295,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -0.015em; }
   .card--axon, .card--sine, .card--pma { margin-top: 0; }
   .card--sine { margin-left: 1.25rem; }
   .card--axon { margin-right: 1.25rem; }
-  .made__note { margin-left: 0; }
 }
 
 /* ---------- Honors: draggable stickers ---------- */
